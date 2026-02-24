@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+// ชื่อ Service และ Method ที่จะเรียกใช้งาน
+service User {
+  rpc FindUser (UserRequest) returns (UserResponse) {}
+}
+
+// โครงสร้างข้อมูลที่รับเข้า
+message UserRequest {
+  int32 id = 1;
+  bool is_return_address = 2;
+  bool is_return_company = 3;
+}
+
+// โครงสร้างข้อมูลที่ส่งออก
+message UserResponse {
+  int32 id = 1;
+  string name = 2;
+  string username = 3;
+  string email = 4;
+  UserAddress address = 5;
+  string phone = 6;
+  string website = 7;
+  UserCompay company = 8;
+}
+
+message UserCompay {
+  string name = 1;
+  string catch_phrase = 2;
+  string bs = 3;
+}
+
+message UserAddress {
+  string street = 1;
+  string suite = 2;
+  string city = 3;
+  string zipcode = 4;
+  UserAddressGeo geo = 5;
+}
+
+message UserAddressGeo {
+  string lat = 1;
+  string lng = 2;
+}
